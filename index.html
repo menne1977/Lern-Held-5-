@@ -1580,7 +1580,22 @@ function vemoji(en){
   const sg=k.split(' / ')[0].split(' (')[0];if(_EMM[sg])return _EMM[sg];
   return '';
 }
-function vemh(en){const e=vemoji(en);return e?`<div class="vemo">${e}</div>`:''}
+/* ---------- Sprachen zum Abhaken ---------- */
+function vlangF(code){return Object.keys(LANG_SUBJ).find(k=>LANG_SUBJ[k]===code)||'lang-'+code}
+function vsub(f){const s=SUBJ.find(x=>x.id===f);if(s)return s;const c=String(f).replace('lang-',''),L=LANGS[c];return L?{id:f,name:L.name,icon:L.flag,lang:L.tts}:SUBJ[1]}
+function vforeign(f){return f!=='englisch'&&!String(vsub(f).lang||'de').startsWith('de')}
+function vlangs(){try{return JSON.parse(localStorage.getItem('sh5langs')||'[]')}catch(e){return[]}}
+function vlangSet(code,on){
+  const f=vlangF(code),sel=vlangs().filter(c=>c!==code);if(on)sel.push(code);try{localStorage.setItem('sh5langs',JSON.stringify(sel))}catch(e){}
+  if(!on){if(vst().f===f){vst().f='englisch';vst().src='all'}return}
+  const a=vocSync(),seen=new Set(a.map(w=>vfk(vff(w),w.en))),del=new Set(vocDelGet());
+  langAll(code).forEach(p=>{const k=vfk(f,p[0]);if(seen.has(k)||del.has(k))return;seen.add(k);a.push(vocNew(p[0],p[1],'Grundwortschatz '+LANGS[code].name,f))});
+  vocSet(a);vst().f=f;vst().src='all'}
+/* abgewählte Sprachen ausblenden (Wörter und Lernstand bleiben gespeichert) */
+function vshown(f){const c=LANG_SUBJ[f]||(String(f).startsWith('lang-')?String(f).slice(5):'');if(!c||vlangs().includes(c))return true;
+  return vocGet().some(w=>vff(w)===f&&w.src!=='Grundwortschatz '+LANGS[c].name)}
+function vlangBox(){const sel=vlangs();return`<details class="chap" id="vlb"${window._vlo?' open':''}><summary>🌍 Welche Sprachen möchte ich lernen?<small>${sel.length}</small></summary>${Object.keys(LANGS).map(c=>`<label class="vrow" style="cursor:pointer"><span>${LANGS[c].flag} ${LANGS[c].name}<small>${langAll(c).length} Wörter</small></span><input type="checkbox" class="vlc" data-c="${c}" style="width:26px;height:26px"${sel.includes(c)?' checked':''}></label>`).join('')}</details>`}
+function vemh(en){if(vforeign(vst().f||'englisch'))return'';const e=vemoji(en);return e?`<div class="vemo">${e}</div>`:''}
 function vkey(en){return String(en).toLowerCase().replace(/\s+/g,' ').trim()}
 function vocGet(){try{return JSON.parse(localStorage.getItem('sh5voc')||'[]')}catch(e){return[]}}
 function vocSet(a){try{localStorage.setItem('sh5voc',JSON.stringify(a))}catch(e){}}
@@ -1596,7 +1611,7 @@ function vocSync(){
   if(ch)vocSet(a);return a}
 function vst(){return window._vs||(window._vs={src:'all',only:false,f:'englisch'})}
 function vfAll(){return vocSync().filter(w=>vff(w)===(vst().f||'englisch'))}
-function vfs(){const f=vst().f||'englisch';return SUBJ.find(x=>x.id===f)||SUBJ[1]}
+function vfs(){return vsub(vst().f||'englisch')}
 function vocPool(){const vs=vst();let a=vfAll();if(vs.src!=='all')a=a.filter(w=>w.src===vs.src);if(vs.only)a=a.filter(w=>(w.box||0)<3);return a}
 function vocMark(id,good){const a=vocGet(),w=a.find(x=>x.id===id);if(!w)return;if(good){w.box=Math.min(5,(w.box||0)+1);w.ok=(w.ok||0)+1}else{w.box=0;w.no=(w.no||0)+1}vocSet(a)}
 function vsize(def){const k=vst().n;return k==='all'?9999:(+k||def)}
@@ -1604,7 +1619,7 @@ function vocQueue(def){const n=vsize(def);return shuffle(shuffle(vocPool()).sort
 function vnorm(s){return String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?…,;]+$/g,'').replace(/\s+/g,' ').trim()}
 function vcands(en){const b=en.replace(/\s*\([^)]*\)/g,'').trim();return[...new Set([vnorm(en),vnorm(b),vnorm(b.replace(/^to\s+/i,'')),vnorm(en.replace(/[()]/g,''))])]}
 function vpattern(en,r){let n=0;return en.split('').map(c=>{if(c===' ')return'  ';if(!/[A-Za-zÄÖÜäöüß0-9]/.test(c))return c;n++;return n<=r?c:'_'}).join(' ')}
-function vsay(t){const f=vst().f||'englisch',s=SUBJ.find(x=>x.id===f);speak(t,f==='englisch'?'en-GB':(s&&s.lang)||'de-DE')}
+function vsay(t){const f=vst().f||'englisch',s=vsub(f);speak(t,f==='englisch'?'en-GB':(s&&s.lang)||'de-DE')}
 function vend(good,again,total,mode){
   app().innerHTML=`<h1>🎉 Geschafft!</h1><div class="qcard"><div class="q">${good} von ${total} gewusst</div><p class="lead">${again?again+' Wörter üben wir bald noch einmal.':'Alles gewusst – stark!'}</p></div><a class="go" style="text-align:center" href="#/vocab/${mode}" onclick="setTimeout(route,0)">Nochmal</a><a class="go" style="text-align:center;background:var(--card);color:var(--tx);border:2px solid var(--bd)" href="#/vocab">Zurück zum Vokabel-Trainer</a>`}
 
@@ -1616,18 +1631,19 @@ function vocRoute(m){
   return vocHome()}
 
 function vocHome(){
-  const every=vocSync(),fs=[...new Set(['englisch'].concat(every.map(vff)))],all=vfAll(),vs=vst(),srcs=[...new Set(all.map(w=>w.src))],pool=vocPool(),known=all.filter(w=>(w.box||0)>=3).length;
+  const every=vocSync(),fs=[...new Set(['englisch'].concat(every.map(vff)))].filter(vshown),all=vfAll(),vs=vst(),srcs=[...new Set(all.map(w=>w.src))],pool=vocPool(),known=all.filter(w=>(w.box||0)>=3).length;
   if(vs.src!=='all'&&!srcs.includes(vs.src))vs.src='all';
   const ok=(n)=>pool.length>=n,btn=(h,i,t,s,n)=>ok(n)?`<a class="act" href="#/vocab/${h}">${i}<b>${t}</b><small>${s}</small></a>`:`<span class="act" style="opacity:.4">${i}<b>${t}</b><small>zu wenig Wörter</small></span>`;
-  app().innerHTML=`<h1>🔤 Vokabel- &amp; Begriffe-Trainer</h1><div class="chips">${fs.map(f=>{const x=SUBJ.find(y=>y.id===f)||SUBJ[1];return `<button class="chip vfb${f===(vs.f||'englisch')?' on':''}" data-f="${f}">${x.icon} ${x.name} (${every.filter(w=>vff(w)===f).length})</button>`}).join('')}</div><p class="lead"><b>${all.length}</b> Wörter gespeichert · <b>${known}</b> schon gelernt · <b>${all.length-known}</b> noch nicht sicher</p>
+  app().innerHTML=`<h1>🔤 Vokabel- &amp; Begriffe-Trainer</h1><div class="chips">${fs.map(f=>{const x=vsub(f);return `<button class="chip vfb${f===(vs.f||'englisch')?' on':''}" data-f="${f}">${x.icon} ${x.name} (${every.filter(w=>vff(w)===f).length})</button>`}).join('')}</div>${vlangBox()}<p class="lead"><b>${all.length}</b> Wörter gespeichert · <b>${known}</b> schon gelernt · <b>${all.length-known}</b> noch nicht sicher</p>
   ${all.length?`<label class="hint">Üben mit:</label><select id="vsrc" class="ans"><option value="all">Alle Wörter (${all.length})</option>${srcs.map(s=>`<option value="${esc(s)}"${vs.src===s?' selected':''}>${esc(s)} (${all.filter(w=>w.src===s).length})</option>`).join('')}</select>
   <label class="chip" style="display:inline-flex;gap:8px;margin:4px 0 10px"><input type="checkbox" id="vonly"${vs.only?' checked':''}> nur Wörter, die ich noch nicht sicher kann</label>
   <div class="hint">${pool.length} Wörter in dieser Auswahl</div>
   <label class="hint">Wörter pro Runde:</label><select id="vn" class="ans">${[10,20,30,50].map(n=>`<option value="${n}"${String(vs.n||20)===String(n)?' selected':''}>${n}</option>`).join('')}<option value="all"${vs.n==='all'?' selected':''}>Alle ${pool.length}</option></select>
   <div class="hint">Zuerst kommen immer die Wörter, die du noch nicht kannst. Mach einfach mehrere Runden – so kommst du durch alle ${all.length} Wörter.</div>
-  <h2>🚀 ${vfs().id==='englisch'?'Vokabel':'Begriffe'}-Abenteuer</h2><div class="acts">${btn('entdecken','🎬','Entdecken','Foto · hören · merken',1)}${btn('puzzle','🧩','Buchstaben-Puzzle','Wort zusammenbauen',1)}${btn('suchsel','🔍','Suchsel','Wörter finden',2)}${btn('bildquiz','🖼️','Bild-Quiz','hören · Bild wählen',2)}</div>
+  <label class="chip" style="display:flex;gap:8px;margin:10px 0"><input type="checkbox" id="vparty"${abPartyOn()?' checked':''}> ⭐ Sterne-Regen bei richtigen Antworten</label><h2>🚀 ${vfs().id==='englisch'?'Vokabel':'Begriffe'}-Abenteuer</h2><div class="acts">${btn('entdecken','🎬','Entdecken','Foto · hören · merken',1)}${btn('puzzle','🧩','Buchstaben-Puzzle','Wort zusammenbauen',1)}${btn('suchsel','🔍','Suchsel','Wörter finden',2)}${btn('bildquiz','🖼️','Bild-Quiz','hören · Bild wählen',2)}</div>
   <h2>📝 Üben</h2><div class="acts">${btn('cards','🃏','Karteikarten','umdrehen · gewusst?',1)}${btn('write','✍️','Schreiben','hören · tippen · Tipp',1)}${btn('listen','👂','Hören &amp; Antippen','richtiges Wort wählen',2)}${btn('match','🔗','Verbinden','6 Wörter zuordnen',3)}</div>`:`<p class="lead">Noch keine Vokabeln. Fotografiere eine Englisch-Seite, füge ein Paket von Claude ein oder trage unten Wörter selbst ein.</p>`}
   <a class="go" style="text-align:center;background:#7c3aed;margin-top:14px" href="#/vocab/list">📚 Meine Vokabeln (alle ansehen &amp; verwalten)</a>`;
+  const lb=$('#vlb');lb.ontoggle=()=>window._vlo=lb.open;document.querySelectorAll('.vlc').forEach(c=>c.onchange=()=>{vlangSet(c.dataset.c,c.checked);vocHome()});const pt=$('#vparty');if(pt)pt.onchange=()=>{try{localStorage.setItem('sh5party',pt.checked?'1':'0')}catch(e){}};
   document.querySelectorAll('.vfb').forEach(b=>b.onclick=()=>{vst().f=b.dataset.f;vst().src='all';vocHome()});const s=$('#vsrc');if(s)s.onchange=()=>{vst().src=s.value;vocHome()};const n=$('#vn');if(n)n.onchange=()=>{vst().n=n.value;vocHome()};const o=$('#vonly');if(o)o.onchange=()=>{vst().only=o.checked;vocHome()}}
 
 /* 🃏 Karteikarten */
@@ -1654,12 +1670,12 @@ function vocWrite(){
   const show=()=>{
     if(i>=q.length)return vend(first-again.size,again.size,first,'write');
     const w=q[i];let r=0,done=false,used=false;const base=w.en.replace(/\s*\([^)]*\)/g,'').trim(),cs=vcands(w.en);
-    app().innerHTML=`<a class="back" href="#/vocab">← Ende</a><div class="vprog">${i+1} / ${q.length}</div><div class="qcard"><small>✍️ Schreiben</small><div class="q">${vfs().id==='englisch'?'Höre das Wort und schreibe es auf Englisch auf.':'Höre den Begriff und schreibe ihn richtig auf.'}</div><button class="vsp" id="vh">🔊 Anhören</button><div class="vtip">💡 Tipp: <b>${esc(w.de)}</b></div><div class="vpat" id="vp">${esc(vpattern(base,0))}</div><input id="vi" class="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Englisches Wort"><div class="row2"><button id="vt">➕ Buchstabe zeigen</button><button id="vc" class="go" style="margin:0">Prüfen</button></div><div id="vfb"></div></div>`;
+    app().innerHTML=`<a class="back" href="#/vocab">← Ende</a><div class="vprog">${i+1} / ${q.length}</div><div class="qcard"><small>✍️ Schreiben</small><div class="q">${vfs().id==='englisch'?'Höre das Wort und schreibe es auf Englisch auf.':'Höre den Begriff und schreibe ihn richtig auf.'}</div><button class="vsp" id="vh">🔊 Anhören</button><div class="vtip">💡 Tipp: <b>${esc(w.de)}</b></div><div class="vpat" id="vp">${esc(vpattern(base,0))}</div><input id="vi" class="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${vfs().id==='englisch'?'Englisches Wort':'Wort schreiben'}"><div class="row2"><button id="vt">➕ Buchstabe zeigen</button><button id="vc" class="go" style="margin:0">Prüfen</button></div><div id="vfb"></div></div>`;
     const inp=$('#vi');$('#vh').onclick=()=>vsay(w.en);vsay(w.en);
     $('#vt').onclick=()=>{if(done)return;used=true;r=Math.min(base.replace(/[^A-Za-zÄÖÜäöüß0-9]/g,'').length,r+1);$('#vp').textContent=vpattern(base,r)};
     const check=()=>{
       if(done){i++;show();return}
-      const a=vnorm(inp.value);if(!a)return;done=true;const ok=cs.includes(a);
+      const a=vnorm(inp.value);if(!a)return;done=true;const ok=cs.includes(a)||vforeign(vst().f||'englisch')&&cs.some(c=>langDeacc(c)===langDeacc(a));
       if(ok){if(!used)vocMark(w.id,true);$('#vfb').innerHTML=`<div class="fb ok"><b>${pick(PRAISE)}</b>${used?' (mit Tipp)':''}</div>`;inp.classList.add('good')}
       else{vocMark(w.id,false);if(!again.has(w.id)){again.add(w.id);q.push(w)}$('#vfb').innerHTML=`<div class="fb no"><b>Nicht ganz.</b> Richtig ist: <b>${esc(w.en)}</b></div>`;inp.classList.add('bad')}
       $('#vc').textContent='Weiter ▶'};
@@ -1731,24 +1747,27 @@ function vocList(){
 /* ===== Vokabel-Abenteuer: Entdecken, Buchstaben-Puzzle, Suchsel, Bild-Quiz – mit Fotos aus dem Klexikon (nur Funktionsdeklarationen) ===== */
 function abClean(w){return String(w).replace(/\s*\([^)]*\)/g,'').split(' / ')[0].replace(/[…?!.]/g,'').trim()}
 /* Bei Sprachen steht das deutsche Wort in der Bedeutung, bei Sachfächern ist der Begriff selbst deutsch */
-function abKey(w){const s=vfs();return s.id!=='englisch'&&String(s.lang||'de').startsWith('de')?w.en:w.de}
+function abKey(w){const f=vfs().id;return f==='englisch'||vforeign(f)?w.de:w.en}
+function abEmo(w){return vforeign(vfs().id)?'':vemoji(w.en)}
 /* Suchbegriff für das Foto: nur deutsche Hauptwörter (großgeschrieben) */
 function abTerm(de){const t=String(de).replace(/\s*\([^)]*\)/g,'').split(/[;,\/]/)[0].replace(/^(der|die|das|ein|eine)\s+/i,'').trim();return/^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß-]{2,}$/.test(t)?t:''}
-function abCache(){if(!window._abc){try{window._abc=JSON.parse(localStorage.getItem('sh5img')||'{}')}catch(e){window._abc={}}}return window._abc}
+function abCache(){if(!window._abc){try{window._abc=JSON.parse(localStorage.getItem('sh5img2')||'{}')}catch(e){window._abc={}}}return window._abc}
 async function abImgUrl(term){
-  const c=abCache();if(term in c)return c[term];
-  const r=await fetch('https://klexikon.zum.de/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&pithumbsize=330&titles='+encodeURIComponent(term));
-  const j=await r.json();if(!j.query)return'';
-  const p=Object.values(j.query.pages||{})[0],u=(p&&p.thumbnail&&p.thumbnail.source)||'';
-  c[term]=u;try{localStorage.setItem('sh5img',JSON.stringify(c))}catch(e){}return u}
-function abScene(w){const e=vemoji(w.en);return`<div class="abscene"><div class="abpic${e?'':' abtxt'}">${e||(w.de.length<=40?esc(w.de):'❓')}</div></div><div class="hint abq"></div>`}
+  const c=abCache();if(term in c)return c[term];let u='',src='';
+  for(const [name,base] of [['Klexikon','https://klexikon.zum.de'],['Wikipedia','https://de.wikipedia.org/w']]){
+    const r=await fetch(base+'/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&pithumbsize=330&titles='+encodeURIComponent(term));
+    const j=await r.json();if(!j.query)return'';
+    const p=Object.values(j.query.pages||{})[0];if(p&&p.thumbnail){u=p.thumbnail.source;src=name;break}}
+  const v=u?[u,src]:'';c[term]=v;try{localStorage.setItem('sh5img2',JSON.stringify(c))}catch(e){}return v}
+function abScene(w){const e=abEmo(w);return`<div class="abscene"><div class="abpic${e?'':' abtxt'}">${e||(w.de.length<=40?esc(w.de):'❓')}</div></div><div class="hint abq"></div>`}
 /* ersetzt das Bildchen durch ein Foto, falls es online eines gibt */
 async function abPhoto(w){
   const box=document.querySelector('.abscene'),t=abTerm(abKey(w));if(!box||!t)return;
-  try{const u=await abImgUrl(t);if(!u||!box.isConnected)return;const im=new Image();im.alt=w.de;im.className='abphoto';
-    im.onload=()=>{if(!box.isConnected)return;box.innerHTML='';box.appendChild(im);const q=box.nextElementSibling;if(q)q.innerHTML=`Foto: <a target="_blank" rel="noopener" href="https://klexikon.zum.de/wiki/${encodeURIComponent(t)}">Klexikon / Wikimedia Commons</a>`};im.src=u}catch(e){}}
+  try{const v=await abImgUrl(t);if(!v||!box.isConnected)return;const im=new Image();im.alt=w.de;im.className='abphoto';
+    im.onload=()=>{if(!box.isConnected)return;box.innerHTML='';box.appendChild(im);const q=box.nextElementSibling;if(q)q.innerHTML=`Foto: <a target="_blank" rel="noopener" href="${v[1]==='Klexikon'?'https://klexikon.zum.de/wiki/':'https://de.wikipedia.org/wiki/'}${encodeURIComponent(t)}">${v[1]} / Wikimedia</a>`};im.src=v[0]}catch(e){}}
 function abHead(t){return`<a class="back" href="#/vocab">← Ende</a><div class="vprog">${t}</div>`}
-function abParty(){for(let i=0;i<14;i++){const d=document.createElement('div');d.className='abconf';d.textContent=['⭐','🎉','✨','🎈'][i%4];d.style.left=Math.random()*92+'vw';d.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
+function abPartyOn(){try{return localStorage.getItem('sh5party')==='1'}catch(e){return false}}
+function abParty(){if(!abPartyOn())return;for(let i=0;i<14;i++){const d=document.createElement('div');d.className='abconf';d.textContent=['⭐','🎉','✨','🎈'][i%4];d.style.left=Math.random()*92+'vw';d.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
 function abEnd(mode,n){app().innerHTML=`<h1>🏆 Geschafft!</h1><div class="qcard"><div class="q">Du hast ${n} Wörter geübt.</div></div><button class="go" id="abag">Nochmal</button><a class="back" href="#/vocab">← Zurück zum Vokabel-Trainer</a>`;abParty();$('#abag').onclick=()=>vocRoute(mode)}
 function abNone(t){app().innerHTML=`<a class="back" href="#/vocab">← Vokabel-Trainer</a><p class="lead">${t}</p>`}
 
@@ -1788,14 +1807,14 @@ function abPuzzle(){
 /* 🔍 Suchsel: ersten und letzten Buchstaben antippen */
 function abSearch(){
   const N=10,g=Array(N*N).fill(''),placed=[];
-  for(const w of shuffle(vocPool()).sort((a,b)=>(a.box||0)-(b.box||0))){if(placed.length>=5)break;const t=abClean(w.en).toUpperCase();
-    if(!/^[A-ZÄÖÜ]{3,10}$/.test(t)||placed.some(p=>p.t.includes(t)||t.includes(p.t)))continue;
+  for(const w of shuffle(vocPool()).sort((a,b)=>(a.box||0)-(b.box||0))){if(placed.length>=5)break;const t=(vforeign(vfs().id)?langStrip(abClean(w.en)):abClean(w.en)).toUpperCase();
+    if(!/^\p{L}{3,10}$/u.test(t)||placed.some(p=>p.t.includes(t)||t.includes(p.t)))continue;
     for(let k=0;k<200;k++){const down=Math.random()<.5,r=Math.floor(Math.random()*(down?N-t.length+1:N)),c=Math.floor(Math.random()*(down?N:N-t.length+1));
       const cells=[...t].map((_,n)=>(r+(down?n:0))*N+c+(down?0:n));if(cells.every((x,n)=>!g[x]||g[x]===t[n])){cells.forEach((x,n)=>g[x]=t[n]);placed.push({w,t,cells});break}}}
   if(placed.length<2)return abNone('Für das Suchsel braucht es mindestens 2 einzelne Wörter mit 3 bis 10 Buchstaben.');
   for(let x=0;x<N*N;x++)if(!g[x])g[x]=pick([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']);
   let first=null,found=0;
-  app().innerHTML=abHead('🔍 Suchsel')+`<p class="lead">Tippe den <b>ersten</b> und dann den <b>letzten</b> Buchstaben. Die Wörter stehen ➡️ oder ⬇️.</p><div class="abgrid">${g.map((c,k)=>`<button data-k="${k}">${c}</button>`).join('')}</div><div id="abfb" class="q"></div>${placed.map((p,n)=>`<div class="vrow" id="abc${n}"><span>${vemoji(p.w.en)||'❓'} <b>${esc(p.w.de)}</b></span><button class="vsp2" data-tip="${n}" aria-label="Tipp">💡</button></div>`).join('')}<button class="go" id="abnew">Neues Suchsel</button>`;
+  app().innerHTML=abHead('🔍 Suchsel')+`<p class="lead">Tippe den <b>ersten</b> und dann den <b>letzten</b> Buchstaben. Die Wörter stehen ➡️ oder ⬇️.</p><div class="abgrid">${g.map((c,k)=>`<button data-k="${k}">${c}</button>`).join('')}</div><div id="abfb" class="q"></div>${placed.map((p,n)=>`<div class="vrow" id="abc${n}"><span>${abEmo(p.w)||'❓'} <b>${esc(p.w.de)}</b></span><button class="vsp2" data-tip="${n}" aria-label="Tipp">💡</button></div>`).join('')}<button class="go" id="abnew">Neues Suchsel</button>`;
   const cell=k=>document.querySelector(`.abgrid [data-k="${k}"]`);$('#abnew').onclick=abSearch;
   document.querySelectorAll('[data-tip]').forEach(b=>b.onclick=()=>{const p=placed[+b.dataset.tip];p.tip=true;$('#abfb').textContent='💡 Gesucht: '+p.t;vsay(p.w.en)});
   document.querySelectorAll('.abgrid button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
@@ -1811,7 +1830,7 @@ function abQuiz(){
   const q=vocQueue(10),all=vfAll();if(!q.length||all.length<2)return go('#/vocab');let i=0;
   const show=()=>{if(i>=q.length)return abEnd('bildquiz',q.length);const w=q[i],seen=new Set([w.de]),o=[w];
     for(const x of shuffle(all.slice())){if(o.length<4&&!seen.has(x.de)){seen.add(x.de);o.push(x)}}const opts=shuffle(o);
-    app().innerHTML=abHead(`${i+1} / ${q.length}`)+`<div class="qcard"><div class="q">Höre zu: Was bedeutet das Wort?</div><button class="vsp" id="abs">🔊 Anhören</button><div class="vopts">${opts.map((x,k)=>`<button class="vopt" data-k="${k}">${vemoji(x.en)?`<div class="vemo">${vemoji(x.en)}</div>`:''}${esc(x.de)}</button>`).join('')}</div><div id="abfb"></div></div>`;
+    app().innerHTML=abHead(`${i+1} / ${q.length}`)+`<div class="qcard"><div class="q">Höre zu: Was bedeutet das Wort?</div><button class="vsp" id="abs">🔊 Anhören</button><div class="vopts">${opts.map((x,k)=>`<button class="vopt" data-k="${k}">${abEmo(x)?`<div class="vemo">${abEmo(x)}</div>`:''}${esc(x.de)}</button>`).join('')}</div><div id="abfb"></div></div>`;
     $('#abs').onclick=()=>vsay(w.en);vsay(w.en);let done=false;
     document.querySelectorAll('.vopt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=opts[+b.dataset.k]===w;b.classList.add(ok?'ok':'no');document.querySelector(`.vopt[data-k="${opts.indexOf(w)}"]`).classList.add('ok');vocMark(w.id,ok);if(ok)abParty();
       $('#abfb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${esc(w.en)}</b> = ${esc(w.de)}</div>${abScene(w)}<button class="go" id="abn">Weiter ▶</button>`;abPhoto(w);$('#abn').onclick=()=>{i++;show()}})};
@@ -1854,8 +1873,8 @@ async function backupRestore(d){
   if(!d||d.app!=='schulheld5')throw new Error('Das ist keine Schul-Held-Sicherung.');
   let n=0;const ids=new Set(MINE.map(x=>x.id));
   (d.mine||[]).forEach(it=>{if(it&&it.id&&!ids.has(it.id)){if(!it.book)it.book=bookOf(it);MINE.push(it);ids.add(it.id);n++}});
-  const v=vocGet(),seen=new Map(v.map(w=>[vkey(w.en),w]));let nv=0;
-  (d.voc||[]).forEach(w=>{if(!w||!w.en)return;const k=vkey(w.en),o=seen.get(k);if(!o){v.push(w);seen.set(k,w);nv++}else if((w.box||0)>(o.box||0)){o.box=w.box;o.ok=Math.max(o.ok||0,w.ok||0);o.no=Math.max(o.no||0,w.no||0)}});
+  const v=vocGet(),seen=new Map(v.map(w=>[vfk(vff(w),w.en),w]));let nv=0;
+  (d.voc||[]).forEach(w=>{if(!w||!w.en)return;const k=vfk(vff(w),w.en),o=seen.get(k);if(!o){v.push(w);seen.set(k,w);nv++}else if((w.box||0)>(o.box||0)){o.box=w.box;o.ok=Math.max(o.ok||0,w.ok||0);o.no=Math.max(o.no||0,w.no||0)}});
   vocSet(v);try{const mb=myBooks(),ks=new Set(mb.map(b=>b.isbn+'|'+b.title));(d.mybooks||[]).forEach(b=>{if(!ks.has(b.isbn+'|'+b.title))mb.push(b)});myBooksSet(mb)}catch(e){}vocDelSet([...new Set(vocDelGet().concat(d.vocdel||[]))]);
   Object.keys(d.progress||{}).forEach(k=>{const a=P[k]||{},b=d.progress[k]||{};P[k]=Object.assign({},b,a,{r:Math.max(a.r||0,b.r||0)})});save();
   for(const id of Object.keys(d.images||{})){const cur=await imgGet(id);if(!cur.length)await imgSet(id,d.images[id])}
@@ -2624,7 +2643,7 @@ function langEuPage(){
   setNav('home');
   app().innerHTML=`<a class="back" href="#/">← Start</a><header class="shead" style="--c:#1d4ed8"><span>🇪🇺</span><div><h1>Sprachen Europas</h1><small>Grundwortschatz mit Aussprache</small></div></header>
   <p class="lead">Begrüßung, Zahlen, Farben, Familie, Tiere, Essen und wichtige Sätze – mit Vorlesen. Französisch, Spanisch und Latein sind eigene Fächer mit noch mehr Wörtern.</p>
-  <div class="grid">${['franzoesisch','spanisch','latein'].map(id=>{const s=subjById(id);return `<a class="subj" style="--c:${s.color}" href="#/s/${id}"><span class="ic">${s.icon}</span><b>${s.name}</b><small>eigenes Fach</small></a>`}).join('')}</div>
+  <a class="go" style="display:block;text-align:center" href="#/vocab" onclick="window._vlo=true">🚀 Interaktiv lernen – Sprachen abhaken</a><div class="grid">${['franzoesisch','spanisch','latein'].map(id=>{const s=subjById(id);return `<a class="subj" style="--c:${s.color}" href="#/s/${id}"><span class="ic">${s.icon}</span><b>${s.name}</b><small>eigenes Fach</small></a>`}).join('')}</div>
   ${Object.keys(LANGS).filter(k=>LANGS[k].eu).map(k=>{const L=LANGS[k];return `<details class="chap" style="--c:#1d4ed8"><summary>${L.flag} ${L.name}<small>${langAll(k).length} Wörter</small></summary>${L.cats.map((c,i)=>`<a class="row" href="#/t/lg-${k}-${i}"><span>${c[1]} ${esc(c[0])}</span><em>${starStr('lg-'+k+'-'+i)}</em></a>`).join('')}<a class="row" href="#/practice/lg-${k}-mix"><span>🔀 Alles gemischt üben</span><em>${starStr('lg-'+k+'-mix')}</em></a><a class="row" href="#/s/hoeren/${k}"><span>👂 Hören & Aussprache</span><em></em></a></details>`}).join('')}
   <a class="go" style="display:block;text-align:center;margin-top:12px;background:#0891b2;border-color:#0891b2" href="#/s/hoeren">👂 Hören & Aussprache für alle Sprachen</a>`}
 function langInit(){Object.keys(LANGS).filter(k=>LANGS[k].eu).forEach(k=>{const L=LANGS[k],sub={id:'eu',name:L.name,icon:L.flag,color:'#1d4ed8',lang:L.tts,book:'Sprachen Europas'};

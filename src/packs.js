@@ -35,8 +35,8 @@ async function backupRestore(d){
   if(!d||d.app!=='schulheld5')throw new Error('Das ist keine Schul-Held-Sicherung.');
   let n=0;const ids=new Set(MINE.map(x=>x.id));
   (d.mine||[]).forEach(it=>{if(it&&it.id&&!ids.has(it.id)){if(!it.book)it.book=bookOf(it);MINE.push(it);ids.add(it.id);n++}});
-  const v=vocGet(),seen=new Map(v.map(w=>[vkey(w.en),w]));let nv=0;
-  (d.voc||[]).forEach(w=>{if(!w||!w.en)return;const k=vkey(w.en),o=seen.get(k);if(!o){v.push(w);seen.set(k,w);nv++}else if((w.box||0)>(o.box||0)){o.box=w.box;o.ok=Math.max(o.ok||0,w.ok||0);o.no=Math.max(o.no||0,w.no||0)}});
+  const v=vocGet(),seen=new Map(v.map(w=>[vfk(vff(w),w.en),w]));let nv=0;
+  (d.voc||[]).forEach(w=>{if(!w||!w.en)return;const k=vfk(vff(w),w.en),o=seen.get(k);if(!o){v.push(w);seen.set(k,w);nv++}else if((w.box||0)>(o.box||0)){o.box=w.box;o.ok=Math.max(o.ok||0,w.ok||0);o.no=Math.max(o.no||0,w.no||0)}});
   vocSet(v);try{const mb=myBooks(),ks=new Set(mb.map(b=>b.isbn+'|'+b.title));(d.mybooks||[]).forEach(b=>{if(!ks.has(b.isbn+'|'+b.title))mb.push(b)});myBooksSet(mb)}catch(e){}vocDelSet([...new Set(vocDelGet().concat(d.vocdel||[]))]);
   Object.keys(d.progress||{}).forEach(k=>{const a=P[k]||{},b=d.progress[k]||{};P[k]=Object.assign({},b,a,{r:Math.max(a.r||0,b.r||0)})});save();
   for(const id of Object.keys(d.images||{})){const cur=await imgGet(id);if(!cur.length)await imgSet(id,d.images[id])}
