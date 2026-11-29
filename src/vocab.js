@@ -42,6 +42,7 @@ function vend(good,again,total,mode){
 /* Router für #/vocab/... */
 function vocRoute(m){
   setNav('voc');
+  if(m==='entdecken')return abLearn();if(m==='puzzle')return abPuzzle();if(m==='suchsel')return abSearch();if(m==='bildquiz')return abQuiz();
   if(m==='cards')return vocCards();if(m==='write')return vocWrite();if(m==='listen')return vocListen();if(m==='match')return vocMatch();if(m==='list')return vocList();
   return vocHome()}
 
@@ -55,7 +56,8 @@ function vocHome(){
   <div class="hint">${pool.length} Wörter in dieser Auswahl</div>
   <label class="hint">Wörter pro Runde:</label><select id="vn" class="ans">${[10,20,30,50].map(n=>`<option value="${n}"${String(vs.n||20)===String(n)?' selected':''}>${n}</option>`).join('')}<option value="all"${vs.n==='all'?' selected':''}>Alle ${pool.length}</option></select>
   <div class="hint">Zuerst kommen immer die Wörter, die du noch nicht kannst. Mach einfach mehrere Runden – so kommst du durch alle ${all.length} Wörter.</div>
-  <div class="acts">${btn('cards','🃏','Karteikarten','umdrehen · gewusst?',1)}${btn('write','✍️','Schreiben','hören · tippen · Tipp',1)}${btn('listen','👂','Hören &amp; Antippen','richtiges Wort wählen',2)}${btn('match','🔗','Verbinden','6 Wörter zuordnen',3)}</div>`:`<p class="lead">Noch keine Vokabeln. Fotografiere eine Englisch-Seite, füge ein Paket von Claude ein oder trage unten Wörter selbst ein.</p>`}
+  <h2>🚀 ${vfs().id==='englisch'?'Vokabel':'Begriffe'}-Abenteuer</h2><div class="acts">${btn('entdecken','🎬','Entdecken','Foto · hören · merken',1)}${btn('puzzle','🧩','Buchstaben-Puzzle','Wort zusammenbauen',1)}${btn('suchsel','🔍','Suchsel','Wörter finden',2)}${btn('bildquiz','🖼️','Bild-Quiz','hören · Bild wählen',2)}</div>
+  <h2>📝 Üben</h2><div class="acts">${btn('cards','🃏','Karteikarten','umdrehen · gewusst?',1)}${btn('write','✍️','Schreiben','hören · tippen · Tipp',1)}${btn('listen','👂','Hören &amp; Antippen','richtiges Wort wählen',2)}${btn('match','🔗','Verbinden','6 Wörter zuordnen',3)}</div>`:`<p class="lead">Noch keine Vokabeln. Fotografiere eine Englisch-Seite, füge ein Paket von Claude ein oder trage unten Wörter selbst ein.</p>`}
   <a class="go" style="text-align:center;background:#7c3aed;margin-top:14px" href="#/vocab/list">📚 Meine Vokabeln (alle ansehen &amp; verwalten)</a>`;
   document.querySelectorAll('.vfb').forEach(b=>b.onclick=()=>{vst().f=b.dataset.f;vst().src='all';vocHome()});const s=$('#vsrc');if(s)s.onchange=()=>{vst().src=s.value;vocHome()};const n=$('#vn');if(n)n.onchange=()=>{vst().n=n.value;vocHome()};const o=$('#vonly');if(o)o.onchange=()=>{vst().only=o.checked;vocHome()}}
 

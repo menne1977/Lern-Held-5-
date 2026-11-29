@@ -101,3 +101,13 @@ code{background:#f1f5f9;padding:2px 4px;border-radius:4px;font-size:.9em}
 @media(prefers-color-scheme:dark){.tko{background:#1e3a8a;color:#dbeafe}.tkc{background:#7f1d1d;color:#fee2e2}.tkf{background:#334155;color:#e2e8f0}.tkm{background:#4c1d95;color:#ede9fe}}
 
 .fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 3px}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}
+/* Vokabel-Abenteuer */
+.abscene{height:180px;border-radius:16px;background:linear-gradient(#bae6fd 60%,#86efac 60%);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#0f172a}
+.abpic{font-size:5rem;animation:abhop 1.4s infinite ease-in-out}.abpic.abtxt{font-size:1.4rem;font-weight:800;background:#fff;border-radius:12px;padding:8px 14px;text-align:center}
+.abphoto{width:100%;height:100%;object-fit:contain;background:#fff;animation:abpop .5s both}
+@keyframes abhop{50%{transform:translateY(-16px) rotate(5deg)}}@keyframes abpop{from{opacity:0;transform:scale(.4)}}
+.abword{font-size:2rem;font-weight:800;text-align:center;margin:10px 0 2px}.abword span{display:inline-block;white-space:pre;animation:abpop .4s both}
+.abslots{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:12px 0}.abwd{display:flex;gap:3px}.abslot{width:21px;height:38px;border-bottom:4px solid var(--mu);font-size:1.4rem;font-weight:800;text-align:center}.abfix{font-size:1.4rem;font-weight:800}
+.abtiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.abtile{width:44px;height:50px;border-radius:12px;border:2px solid #eab308;background:#fef9c3;color:#0f172a;font-size:1.4rem;font-weight:800}.abtile:disabled{opacity:.2}
+.abgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0}.abgrid button{aspect-ratio:1;min-width:0;padding:0;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:800;font-size:1rem}.abgrid button.sel{background:#fde047;color:#0f172a}.abgrid button.hit{background:#86efac;color:#0f172a}
+.abconf{position:fixed;top:-30px;font-size:24px;pointer-events:none;z-index:99;animation:abfall 1.6s linear forwards}@keyframes abfall{to{transform:translateY(105vh) rotate(360deg)}}
