@@ -74,14 +74,16 @@ function wgWurzel(n,full){
 function wgStrip(h){return h}
 function solveWeg(raw){
   const full=wegMode()!=='einfach',deep=wegDeep(),t=String(raw||'').trim().toLowerCase().replace(/,/g,'.');if(!t)return '';
+  {const x2=solveWeg2(t,raw,full,deep);if(x2!==null)return x2}
+  const FG=f=>full?f:'';
   let m=t.match(/^(\d+)\s*\/\s*(\d+)\s*([+\-−–·×x*:÷])\s*(\d+)\s*\/\s*(\d+)$/);
-  if(m){const o=m[3],op=/[+]/.test(o)?'+':/[\-−–]/.test(o)?'-':/[:÷]/.test(o)?'/':'*';return wgBruch(+m[1],+m[2],op,+m[4],+m[5],full)+(deep&&+m[2]&&+m[5]&&!(op==='/'&&!+m[4])?wgDeepBruch(+m[1],+m[2],op,+m[4],+m[5]):'')}
-  m=t.match(/^(\d+(?:\.\d+)?)\s*%\s*(?:von)?\s*(\d+(?:\.\d+)?)$/);if(m)return wgProz(+m[1],+m[2],full)+(deep?wgDeepProz(+m[1],+m[2]):'');
-  m=t.match(/^(\d+)\s*\^\s*(\d+)$/);if(m)return wgPot(+m[1],+m[2],full)+(deep&&+m[2]<=12&&+m[1]<=1e6?wgDeepPot(+m[1],+m[2]):'');
-  m=t.match(/^(?:wurzel|√)\s*(?:aus)?\s*(\d+(?:\.\d+)?)$/);if(m)return wgWurzel(+m[1],full)+(deep?wgDeepWurzel(+m[1]):'');
-  m=t.match(/^primfaktor(?:en|zerlegung)?\s*(?:von)?\s*(\d+)$/);if(m)return wgPrim(+m[1]);
+  if(m){const o=m[3],op=/[+]/.test(o)?'+':/[\-−–]/.test(o)?'-':/[:÷]/.test(o)?'/':'*';return w2put(wgBruch(+m[1],+m[2],op,+m[4],+m[5],full),FG(wgFracFig(+m[1],+m[2],op,+m[4],+m[5])))+(deep&&+m[2]&&+m[5]&&!(op==='/'&&!+m[4])?wgDeepBruch(+m[1],+m[2],op,+m[4],+m[5]):'')}
+  m=t.match(/^(\d+(?:\.\d+)?)\s*%\s*(?:von)?\s*(\d+(?:\.\d+)?)$/);if(m)return w2put(wgProz(+m[1],+m[2],full),FG(wgProzFig(+m[1],+m[2])))+(deep?wgDeepProz(+m[1],+m[2]):'');
+  m=t.match(/^(\d+)\s*\^\s*(\d+)$/);if(m)return w2put(wgPot(+m[1],+m[2],full),FG(wgPotFig(+m[1],+m[2])))+(deep&&+m[2]<=12&&+m[1]<=1e6?wgDeepPot(+m[1],+m[2]):'');
+  m=t.match(/^(?:wurzel|√)\s*(?:aus)?\s*(\d+(?:\.\d+)?)$/);if(m)return w2put(wgWurzel(+m[1],full),FG(wgWurFig(+m[1])))+(deep?wgDeepWurzel(+m[1]):'');
+  m=t.match(/^primfaktor(?:en|zerlegung)?\s*(?:von)?\s*(\d+)$/);if(m)return w2put(wgPrim(+m[1]),FG(wgPrimFig(+m[1])));
   m=t.match(/^(ggt|kgv)\s*(?:von)?\s*(\d+)\s*(?:,|und|u\.|\s)\s*(\d+)$/);if(m)return wgGgtKgv(+m[2],+m[3],m[1]==='kgv');
-  m=t.match(/^k[üu]rze?n?\s*(\d+)\s*\/\s*(\d+)$/);if(m)return wgKuerz(+m[1],+m[2])+(deep&&+m[2]?wgDeepKuerz(+m[1],+m[2]):'');
+  m=t.match(/^k[üu]rze?n?\s*(\d+)\s*\/\s*(\d+)$/);if(m)return w2put(wgKuerz(+m[1],+m[2]),FG(wgKuerzFig(+m[1],+m[2],wgcd(+m[1],+m[2]))))+(deep&&+m[2]?wgDeepKuerz(+m[1],+m[2]):'');
   const s=t.replace(/[×x·]/g,'*').replace(/÷|:/g,'/').replace(/[−–]/g,'-').replace(/\s+/g,'');
   m=s.match(/^(\d+(?:\.\d+)?)([+\-*/])(\d+(?:\.\d+)?)$/);
   if(m&&(m[1].indexOf('.')>=0||m[3].indexOf('.')>=0)){const a=+m[1],op=m[2],b=+m[3],sym={'+':'+','-':'−','*':'·','/':':'}[op],res=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
@@ -96,7 +98,7 @@ function solveWeg(raw){
     if(op==='/'&&!b)return '<p>Durch 0 darf man nicht teilen.</p>';
     if(op==='-'&&b>a)return solveExpr(raw);
     const res=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b,sym={'+':'+','-':'−','*':'·','/':':'}[op];
-    let h=`<h3>${fmt(a)} ${sym} ${fmt(b)}</h3>`;
+    let h=`<h3>${fmt(a)} ${sym} ${fmt(b)}</h3>`+(full?(op==='+'||op==='-'?wgLineFig(a,op,b,res):op==='*'?wgMulFig(a,b):wgDivFig(a,b)):'');
     const kz=wgKurz(a,op,b),res2=op==='/'?`${fmt(Math.floor(a/b))}${a%b?' Rest '+(a%b):''}`:fmt(res);
     if(!full){h+=`<p><b>Kurz im Kopf / halbschriftlich:</b></p><p>${kz.join('<br>')||'—'}</p><p>Ergebnis: <b>${res2}</b></p>`;return h}
     h+=wgBegriffe(op)+`<p><b>1) Halbschriftlich</b> (in Schritten, gut im Kopf):</p><p>${kz.join('<br>')||'—'}</p><p><b>2) Schriftlich</b> (wie in der Schule):</p>`;
