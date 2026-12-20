@@ -31,14 +31,15 @@ function calc(){
   setNav('calc');const S=tcState();
   const K=(l,v,c)=>`<button class="tk${c?' '+c:''}" data-v="${esc(v===undefined?l:v)}">${l}</button>`;
   const sci=[K('sin','sin('),K('cos','cos('),K('tan','tan('),K('π'),K('e'),K('sin⁻¹','asin('),K('cos⁻¹','acos('),K('tan⁻¹','atan('),K('ln','ln('),K('log','log('),K('x²','²'),K('xʸ','^'),K('√','√('),K('∛','∛('),K('n!','!'),K('(','('),K(')',')'),K('%'),K('1/x','#inv'),K('Ans'),K(S.deg?'DEG':'RAD','#deg','tkf'),K('MC','#mc','tkm'),K('MR','#mr','tkm'),K('M+','#m+','tkm'),K('M−','#m-','tkm')].join('');
+  const frac=[K('(','('),K(')',')'),K('a/b','/','tkf'),K('%')].join('');
   const base=[K('C','#c','tkc'),K('⌫','#del','tkf'),K('±','#neg','tkf'),K('÷','÷','tko'),K('7'),K('8'),K('9'),K('×','×','tko'),K('4'),K('5'),K('6'),K('−','−','tko'),K('1'),K('2'),K('3'),K('+','+','tko'),K('0','0','tk0'),K(',',','),K('=','#eq','tke')].join('');
   app().innerHTML=`<h1>🧮 Rechner</h1><div class="chips"><button class="chip on">🧮 Taschenrechner</button><a class="chip" href="#/calc/weg">📝 Rechenweg zeigen</a></div>
   <div class="tcd"><div class="tcm">${S.deg?'DEG':'RAD'}${S.mem?' · M = '+tcFmt(S.mem):''}</div><div id="tcx" class="tcx"></div><div id="tcr" class="tcr">0</div><div id="tcf" class="tcm"></div></div>
   <button class="lnk" id="tcs">${S.sci?'▲ Wissenschaftliche Tasten ausblenden':'▼ Wissenschaftliche Tasten (sin, √, π …)'}</button>
-  ${S.sci?`<div class="tcg tcsci">${sci}</div>`:''}<div class="tcg">${base}</div>
+  ${S.sci?`<div class="tcg tcsci">${sci}</div>`:''}<div class="tcg tcfr">${frac}</div><div class="tcg">${base}</div>
   <div class="row2"><button id="tcfr">½ Als Bruch</button><button id="tcw">📝 Rechenweg</button></div>
   <h2>Verlauf</h2><div id="tch">${S.hist.length?S.hist.map((h,k)=>`<a class="row" href="#" data-k="${k}"><span>${esc(h[0])}<small>= ${esc(h[1])}</small></span><em>↩</em></a>`).join('')+'<button class="lnk" id="tchc">Verlauf löschen</button>':'<p class="hint">Noch keine Rechnungen.</p>'}</div>
-  <p class="hint">Tipps: „5 + 10 %“ rechnet 5 plus 10 Prozent von 5. Winkel in DEG = Grad, RAD = Bogenmaß. Ans = letztes Ergebnis.</p>`;
+  <p class="hint">Brüche: Taste <b>a/b</b> drücken, z. B. 3 a/b 4 + 1 a/b 2. Dann „📝 Rechenweg“ zeigt dir den Weg. Tipps: „5 + 10 %“ rechnet 5 plus 10 Prozent von 5. Winkel in DEG = Grad, RAD = Bogenmaß. Ans = letztes Ergebnis.</p>`;
   const show=()=>{$('#tcx').textContent=S.ex||' ';try{if(S.ex){const v=tcEval(S.ex,S.deg);$('#tcr').textContent=tcFmt(v);$('#tcr').classList.remove('err')}else $('#tcr').textContent='0'}catch(e){$('#tcr').textContent=S.ex?'…':'0'}};
   const eq=()=>{if(!S.ex)return;try{const v=tcEval(S.ex,S.deg),r=tcFmt(v);S.hist.unshift([S.ex,r]);S.hist=S.hist.slice(0,30);S.ans=v;S.last=v;$('#tcx').textContent=S.ex+' =';$('#tcr').textContent=r;S.ex='';S.done=true;tcSave();
       $('#tch').innerHTML=S.hist.map((h,k)=>`<a class="row" href="#" data-k="${k}"><span>${esc(h[0])}<small>= ${esc(h[1])}</small></span><em>↩</em></a>`).join('')+'<button class="lnk" id="tchc">Verlauf löschen</button>';bindH()}
