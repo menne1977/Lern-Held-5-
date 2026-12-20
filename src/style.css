@@ -111,3 +111,6 @@ code{background:#f1f5f9;padding:2px 4px;border-radius:4px;font-size:.9em}
 .abtiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.abtile{width:44px;height:50px;border-radius:12px;border:2px solid #eab308;background:#fef9c3;color:#0f172a;font-size:1.4rem;font-weight:800}.abtile:disabled{opacity:.2}
 .abgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0}.abgrid button{aspect-ratio:1;min-width:0;padding:0;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:800;font-size:1rem}.abgrid button.sel{background:#fde047;color:#0f172a}.abgrid button.hit{background:#86efac;color:#0f172a}
 .abconf{position:fixed;top:-30px;font-size:24px;pointer-events:none;z-index:99;animation:abfall 1.6s linear forwards}@keyframes abfall{to{transform:translateY(105vh) rotate(360deg)}}
+/* Seiten offline */
+.spread{line-height:1.7;overflow-wrap:anywhere}.spread img{max-width:100%;height:auto;border-radius:8px}.spread table{display:block;overflow-x:auto}.spread a{color:var(--ac);text-decoration:underline}
+textarea.ans{font:inherit;resize:vertical}

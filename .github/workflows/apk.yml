@@ -36,7 +36,7 @@ jobs:
           npm init -y >/dev/null
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/camera@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor-community/text-to-speech@5
           cat > capacitor.config.json <<'JSON'
-          {"appId":"de.menne.schulheld5","appName":"Schul-Held","webDir":"www"}
+          {"appId":"de.menne.schulheld5","appName":"Schul-Held","webDir":"www","plugins":{"CapacitorHttp":{"enabled":true}}}
           JSON
           npx cap add android
           sed -i 's#</manifest>#<uses-permission android:name="android.permission.CAMERA" />\n<uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
