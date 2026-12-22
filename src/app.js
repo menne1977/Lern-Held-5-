@@ -83,7 +83,8 @@ function route(){
   if(p[0]==='weltquiz')return weltQuiz(p[1],p[2]);
   if(p[0]==='planeten')return planetenPage(p[1]);
   if(p[0]==='tipp')return tippPage(p[1]);
-  if(p[0]==='labor')return laborPage(p[1]);
+  if(p[0]==='labor')return laborPage(p[1],p[2]);
+  if(p[0]==='bild')return bildPage(p[1],p[2]);
   if(p[0]==='tricks')return tricks();
   if(p[0]==='quiz')return p[1]==='allg'&&p[2]&&p[2]!=='10'&&p[2]!=='inf'?(p[3]?quizPlay('allg',p[3],p[2]):quizAllgMode(p[2])):p[2]?quizPlay(p[1],p[2]):p[1]?quizSubject(p[1]):quizHome();
   home();
