@@ -17,7 +17,7 @@ function klassePage(){
 /* ---------- Fach-Seite: Werkzeuge + eigene Sachen ---------- */
 function subjTools(s,si){
   const lang=s.id==='deutsch'||s.id==='englisch',fl=LANG_SUBJ[s.id],a=(h,i,t,sm,x)=>`<a class="act" href="${h}"${x||''}>${i}<b>${t}</b><small>${sm}</small></a>`;
-  return `<p class="hint">🎓 Klasse ${klasse()} · <a href="#/klasse" style="color:var(--ac)">ändern</a></p>${lbSec(s.id)}<h2>📚 Lernen und üben</h2><div class="acts">
+  return `<p class="hint">🎓 Klasse ${klasse()} · <a href="#/klasse" style="color:var(--ac)">ändern</a></p>${lpKarte(s.id)}${lbSec(s.id)}<h2>📚 Lernen und üben</h2><div class="acts">
   ${a('#/quiz/'+s.id,'🎯','Quiz','tippen, schreiben, gemischt')}
   ${fl||lang?a('#/s/hoeren/'+(fl||(s.id==='englisch'?'en':'de')),'👂','Hören','Aussprache & Hörverstehen'):''}
   ${s.id==='deutsch'?a('#/lesen','📖','Lesen lernen','Silben farbig'):''}

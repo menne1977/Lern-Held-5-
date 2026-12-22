@@ -44,6 +44,7 @@ function route(){
   window.scrollTo(0,0);document.body.dataset.v=p[0]||'home';
   const t=TOPICS[p[1]];if(t)curLang=t.sub.lang;
   if(!p.length)return home();
+  lpVisit(p);
   if(p[0]==='s'&&p[1]==='eu')return langEuPage();
   if(p[0]==='s'&&p[1]==='hoeren'||p[0]==='hoeren')return hoerenPage(p[0]==='hoeren'?p[1]:p[2]);
   if(p[0]==='s'&&p[1]==='lesen')return lesenPage();
@@ -85,6 +86,10 @@ function route(){
   if(p[0]==='tipp')return tippPage(p[1]);
   if(p[0]==='labor')return laborPage(p[1],p[2]);
   if(p[0]==='bild')return bildPage(p[1],p[2]);
+  if(p[0]==='lehrplan')return lehrplanPage(p[1]);
+  if(p[0]==='referat')return referatPage(p[1],p[2]);
+  if(p[0]==='fehler')return fhPage(p[1],p[2]);
+  if(p[0]==='arbeit')return arbeitPage(p[1],p[2],p[3],p[4]);
   if(p[0]==='tricks')return tricks();
   if(p[0]==='quiz')return p[1]==='allg'&&p[2]&&p[2]!=='10'&&p[2]!=='inf'?(p[3]?quizPlay('allg',p[3],p[2]):quizAllgMode(p[2])):p[2]?quizPlay(p[1],p[2]):p[1]?quizSubject(p[1]):quizHome();
   home();
@@ -96,7 +101,8 @@ function home(){
   setNav('home');
   const total=Object.keys(TOPICS).length,got=Object.keys(TOPICS).filter(id=>stars(id)>0).length;
   app().innerHTML=`<header class="hero"><div class="logo">🦸</div><h1>Schul-Held</h1><p>Alle Fächer · üben, verstehen, erklären lassen</p><a class="klbtn" href="#/klasse">🎓 Klasse ${klasse()} – ändern</a></header>
-  <a class="searchbar" href="#/search">🔎 Suche in allen Fächern …</a>
+  <a class="searchbar" href="#/search">🔎 Suche in allen Fächern …</a>${heuteKarten()}
+  <div class="acts lbk plus"><a class="act" href="#/lehrplan">📋<b>Lehrplan NRW</b></a><a class="act" href="#/arbeit">📝<b>Klassen&shy;arbeit</b></a><a class="act" href="#/referat">🎤<b>Referat</b></a><a class="act" href="#/fehler">📕<b>Fehlerheft</b></a></div>
   <div class="grid">${SUBJ.map(s=>{const ids=s.ch.flatMap(c=>c.tp.map(t=>t.id)),d=ids.filter(i=>stars(i)>0).length;return `<a class="subj" style="--c:${s.color}" href="#/s/${s.id}"><span class="ic">${s.icon}</span><b>${s.name}</b><small>${s.book}</small><i class="pb"><u style="width:${ids.length?Math.round(d/ids.length*100):0}%"></u></i><small>${d} von ${ids.length} Themen geübt</small></a>`}).join('')}</div>
   <h2>Schnell starten</h2>
   <div class="quick"><a href="#/welt">🌍<b>Weltkugel &amp; Atlas</b><small>Länder, Flaggen, Satellitenbild</small></a><a href="#/planeten">🪐<b>Planeten</b><small>Sonnensystem, Mondphasen</small></a><a href="#/labor">🎮<b>Interaktiv entdecken</b><small>Körper, Zellen, Strom, Klavier …</small></a><a href="#/lesen">📖<b>Lesen lernen</b><small>Silben farbig, Blitzlesen, Lesetempo</small></a><a href="#/sprachen">🇪🇺<b>Sprachen Europas</b><small>Französisch, Spanisch, Latein und mehr</small></a><a href="#/hoeren">👂<b>Hören &amp; Aussprache</b><small>Hörverstehen in 12 Sprachen</small></a><a href="#/stimme">🔊<b>Stimme</b><small>Frau oder Mann, Tempo, Stimme wählen</small></a><a href="#/ws">🖨️<b>Arbeitsblatt erstellen</b><small>App, KI oder Internet – zum Drucken</small></a><a href="#/quiz">🎯<b>Quiz</b><small>10er-Runde oder endlos, alle Fächer</small></a><a href="#/ki">🤖<b>KI-Auftrag bauen</b><small>Foto → ChatGPT/Gemini/Claude → App</small></a><a href="#/explain">📖<b>Erklär mir …</b><small>Folien für Kinder, einfach oder ausführlich</small></a><a href="#/dictat">✍️<b>Diktat</b><small>endlos, zum Hören und Schreiben</small></a><a href="#/seiten">🌐<b>Seiten offline lesen</b><small>mehrere Webseiten speichern</small></a><a href="#/lib">📁<b>Meine Dateien</b><small>eBooks, PDF, Bilder je Fach</small></a><a href="#/books">📚<b>Bücher &amp; ISBN</b><small>freie Bücher online finden</small></a><a href="#/help">❓<b>Anleitung</b><small>So funktioniert die App</small></a><a href="#/calc">🧮<b>Rechen-Helfer</b><small>Rechnung eingeben – Rechenweg sehen</small></a><a href="#" id="rnd">🎲<b>Zufalls-Übung</b><small>Ein Thema wird ausgewählt</small></a><a href="#/photo">📷<b>Seite fotografieren</b><small>Aufgaben aus dem Buch bauen</small></a><a href="#/mine">🗂️<b>Meine Sachen</b><small>Meine Fotos &amp; Übungen</small></a><a href="#/tricks">🪄<b>Trick-Kiste</b><small>Schneller rechnen</small></a><a href="#/settings">🤖<b>KI-Hilfe (Gemini)</b><small>Optional: mehr Übungen &amp; Erklärungen</small></a><a href="#/search?q=Wortarten">🌐<b>Im Netz suchen</b><small>Kinderlexikon &amp; Wikipedia</small></a></div>
@@ -162,7 +168,7 @@ function practice(t){
   };
   const finish=(val,btn)=>{
     if(S.done)return;const q=S.q,ok=checkAns(q,val);if(ok===null)return;S.done=true;S.n++;if(ok){S.ok++;S.streak++}else S.streak=0;
-    const rec=P[t.id]||(P[t.id]={n:0,r:0});rec.n++;if(ok)rec.r++;save();if(q.speakAfter)speak(q.speakAfter,q.sl||curLang);
+    const rec=P[t.id]||(P[t.id]={n:0,r:0});rec.n++;if(ok)rec.r++;else fhAdd(q,fhSub(t),t.title);save();if(q.speakAfter)speak(q.speakAfter,q.sl||curLang);
     document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.kind==='choice'&&[].concat(q.a).map(String).includes(S.opts[+b.dataset.k]))b.classList.add('good');else if(b===btn)b.classList.add('bad')});
     const inp=$('#in');if(inp){inp.disabled=true;inp.classList.add(ok?'good':'bad');$('#chk').remove()}
     $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?pick(PRAISE):'Nicht ganz.'}</b>${ok?'':` Richtig ist: <b>${ansText(q)}</b>`}${S.streak>=3&&ok?` · 🔥 ${S.streak} in Folge`:''}</div>${q.steps?`<div class="steps"><b>So geht's:</b><div>${q.steps}</div></div>`:''}${S.n%10===0?`<div class="round">🎉 ${S.n} Aufgaben geschafft! Weiter so – oder oben auf „Ende“.</div>`:''}${gemCfg().key?'<button id="ge" class="lnk">🤖 Erkläre mir das</button><div id="gx" class="steps" hidden></div>':''}<button id="nxt" class="go">Weiter ▶</button>`;

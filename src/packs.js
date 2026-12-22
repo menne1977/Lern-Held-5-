@@ -27,7 +27,7 @@ async function backupData(withImg,books){
   const sel=books&&books.length?new Set(books):null,items=MINE.filter(it=>!sel||sel.has(grpOf(it))),names=new Set(items.map(it=>it.name));
   const vv=vocGet().filter(w=>!sel||names.has(w.src)||(sel.has('Eigene Wörter')&&!MINE.some(it=>it.name===w.src)));
   const pr={};Object.keys(P).forEach(k=>{if(!sel||items.some(it=>k.indexOf(it.id)>=0)||!/^m[v]?_/.test(k)&&sel.has('Fortschritt (Lernen)'))pr[k]=P[k]});
-  const d={app:'schulheld5',v:2,date:new Date().toISOString(),books:[...new Set(items.map(grpOf))],mine:items.map(it=>Object.assign({},it,{book:bookOf(it)})),mybooks:myBooks().filter(b=>!sel||[...sel].some(g=>g.indexOf(b.subj)===0)),voc:vv,vocdel:sel?[]:vocDelGet(),progress:pr,images:{}};
+  const d={app:'schulheld5',v:2,date:new Date().toISOString(),books:[...new Set(items.map(grpOf))].concat(!sel||sel.has('Fortschritt (Lernen)')?['Fortschritt (Lernen)']:[]),mine:items.map(it=>Object.assign({},it,{book:bookOf(it)})),mybooks:myBooks().filter(b=>!sel||[...sel].some(g=>g.indexOf(b.subj)===0)),voc:vv,vocdel:sel?[]:vocDelGet(),progress:pr,images:{}};if(!sel||sel.has('Fortschritt (Lernen)'))d.extra={fehler:fhAll(),sitzt:lsJ('sh5fz',0),arbeiten:kaAll(),referate:rfAll(),gesehen:lpSeen()};
   if(withImg)for(const it of items){const a=await imgGet(it.id);if(a&&a.length)d.images[it.id]=a}
   return d;
 }
@@ -38,7 +38,7 @@ async function backupRestore(d){
   const v=vocGet(),seen=new Map(v.map(w=>[vfk(vff(w),w.en),w]));let nv=0;
   (d.voc||[]).forEach(w=>{if(!w||!w.en)return;const k=vfk(vff(w),w.en),o=seen.get(k);if(!o){v.push(w);seen.set(k,w);nv++}else if((w.box||0)>(o.box||0)){o.box=w.box;o.ok=Math.max(o.ok||0,w.ok||0);o.no=Math.max(o.no||0,w.no||0)}});
   vocSet(v);try{const mb=myBooks(),ks=new Set(mb.map(b=>b.isbn+'|'+b.title));(d.mybooks||[]).forEach(b=>{if(!ks.has(b.isbn+'|'+b.title))mb.push(b)});myBooksSet(mb)}catch(e){}vocDelSet([...new Set(vocDelGet().concat(d.vocdel||[]))]);
-  Object.keys(d.progress||{}).forEach(k=>{const a=P[k]||{},b=d.progress[k]||{};P[k]=Object.assign({},b,a,{r:Math.max(a.r||0,b.r||0)})});save();
+  Object.keys(d.progress||{}).forEach(k=>{const a=P[k]||{},b=d.progress[k]||{};P[k]=Object.assign({},b,a,{r:Math.max(a.r||0,b.r||0)})});save();exRestore(d.extra);
   for(const id of Object.keys(d.images||{})){const cur=await imgGet(id);if(!cur.length)await imgSet(id,d.images[id])}
   saveMine();MINE.forEach(it=>{try{buildMine(it)}catch(e){}});
   return{n,nv};
@@ -58,9 +58,9 @@ function backupPage(){
   setNav('mine');
   const g={};MINE.forEach(it=>{const b=grpOf(it);(g[b]=g[b]||{n:0,v:0});g[b].n++;g[b].v+=(it.vocab||[]).length});
   const own=vocGet().filter(w=>!MINE.some(it=>it.name===w.src)).length;if(own)g['Eigene Wörter']={n:0,v:own};
-  const bks=Object.keys(g);
+  g['Fortschritt (Lernen)']={n:0,v:0,x:'Sterne, Fehlerheft, Klassenarbeiten und Referate'};const bks=Object.keys(g);
   app().innerHTML=`<a class="back" href="#/mine">← Meine Sachen</a><h1>💾 Sichern &amp; Übertragen</h1><p class="lead">Sichere <b>nach Fach und Buch getrennt</b> – jede Datei trägt Fach und Buch im Namen und kann nichts anderes überschreiben. Beim Wiederherstellen wird immer nur <b>hinzugefügt</b>.</p>
-  <div class="card" style="padding:12px;margin:10px 0"><b>1) Sichern – was?</b>${bks.length?bks.map((b,i)=>`<label style="display:block;margin:8px 0"><input type="checkbox" class="bkc" value="${esc(b)}" checked> <b>${esc(b)}</b><br><small style="color:#64748b">${g[b].n} Sachen · ${g[b].v} Vokabeln</small></label>`).join(''):'<p>Noch nichts gespeichert.</p>'}
+  <div class="card" style="padding:12px;margin:10px 0"><b>1) Sichern – was?</b>${bks.length?bks.map((b,i)=>`<label style="display:block;margin:8px 0"><input type="checkbox" class="bkc" value="${esc(b)}" checked> <b>${esc(b)}</b><br><small style="color:#64748b">${g[b].x||g[b].n+' Sachen · '+g[b].v+' Vokabeln'}</small></label>`).join(''):'<p>Noch nichts gespeichert.</p>'}
   <label style="display:block;margin:6px 0"><input type="checkbox" id="bimg" checked> Fotos mitsichern (Datei wird größer)</label>
   <button class="go" id="bex" style="width:100%">📤 Auswahl in EINE Datei sichern</button>
   <button class="go" id="bsep" style="width:100%;margin-top:8px;background:#0891b2;border-color:#0891b2">📚 Jedes Fach/Buch in eigene Datei sichern</button></div>
