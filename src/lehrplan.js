@@ -27,15 +27,15 @@ deutsch:{q:'Kernlehrplan Deutsch Realschule 2022',st:[
   ['Sätze und Zeichen','Satzarten, Satzglieder, Umstellprobe, Kommas, wörtliche Rede',['d-satzarten','d-satzglieder','d-redezeichen','d-komma','#/labor/satz','pk:de_k11_zeichensetzung.json'],'Satzglied'],
   ['Geschichten, Märchen, Gedichte','Märchen, Fabeln, Jugendbuch, Gedichte, Spielszenen',['#/labor/maerchen','#/tipp/spannung','d-erzaehlen','pk:de_k3_maerchen.json','pk:de_k5_erzaehlen.json','pk:de_k7_literatur.json'],'Märchen'],
   ['Sachtexte und Schreiben','informieren, beschreiben, berichten, argumentieren, überarbeiten',['d-inhalt','d-anleitung','d-infos','d-operatoren','#/tipp/brief','pk:de_k1_argumentieren.json','pk:de_k2_berichten.json','pk:de_k4_beschreiben.json','pk:de_k6_informationen.json','pk:de_k8_anleitung.json'],'Bericht'],
-  ['Sprechen und Zuhören','Gesprächsregeln, etwas vortragen, Medien nutzen',['Referat-Helfer|#/referat'],'Referat']]},
+  ['Sprechen und Zuhören','Gesprächsregeln, etwas vortragen, Medien nutzen',[],'Referat']]},
  {k:[7,8],t:'Klasse 7 und 8',f:[
   ['Balladen, Dramen, bildliche Sprache','Balladen, Szenen, sprachliche Bilder, Kurzfilm',['#/tipp/spannung'],'Ballade'],
   ['Sätze genau untersuchen','Haupt- und Nebensatz, Satzbaupläne, Kommas',['d-komma','d-satzglieder','#/labor/satz'],'Nebensatz'],
-  ['Diskutieren und präsentieren','eine Meinung begründen, Werbung untersuchen, vortragen',['Referat-Helfer|#/referat','pk:de_k1_argumentieren.json'],'Argument']]},
+  ['Diskutieren und präsentieren','eine Meinung begründen, Werbung untersuchen, vortragen',['pk:de_k1_argumentieren.json'],'Argument']]},
  {k:[9,10],t:'Klasse 9 und 10',f:[
   ['Romane und Dramen','längere Texte verstehen und deuten',[],'Drama'],
   ['Sprache im Wandel','Sprachebenen, Jugendsprache, Fachsprache',[],'Sprachwandel'],
-  ['Bewerben und Quellen prüfen','Bewerbung, Vorstellungsgespräch, vertrauenswürdige Quellen',['#/tipp/brief','Referat-Helfer|#/referat'],'Bewerbung']]}]},
+  ['Bewerben und Quellen prüfen','Bewerbung, Vorstellungsgespräch, vertrauenswürdige Quellen',['#/tipp/brief'],'Bewerbung']]}]},
 englisch:{q:'Kernlehrplan Englisch Realschule (Lesefassung 2021)',st:[
  {k:[5,6],t:'Klasse 5 und 6 (Ziel: Niveau A2)',f:[
   ['Ich, Familie, Freunde, Schule','über sich, Familie, Hobbys und Schule sprechen',['e-u1-intro','e-u1-fam','e-u1-room','e-u2-school','e-u2-subj','e-u2-abc','e-u2-likes','e-u3-animals','e-u3-routine','e-u4-party','#/bild/en/zimmer','#/bild/en/schule','#/bild/en/koerper','pk:en_unit1.json','pk:en_unit2_teil1.json','pk:en_unit2_teil2.json','pk:en_unit2_teil3.json','pk:en_unit3.json'],'Family'],
@@ -65,7 +65,7 @@ physik:{q:'Kernlehrplan Physik Realschule 2011',st:[
   ['Sonnenenergie und Wärme','Sonne und Jahreszeiten, Temperatur, Wetter, Aggregatzustände, die Erde im Sonnensystem',['#/planeten','Planeten-Quiz|#/planeten/quiz','Mondphasen|#/planeten/mondphasen','#/labor/teilchen','pk:de_p2_waerme_licht.json'],'Sonnensystem'],
   ['Licht und Schall','Licht und Schatten, Spiegel, Töne, Hören und Sehen',['#/labor/licht','#/labor/schall','#/tipp/auge','#/tipp/ohr','pk:de_p2_waerme_licht.json'],'Schall']]},
  {k:[7,8,9,10],t:'Zweite Stufe',f:[
-  ['Optische Geräte und das Weltall','Linsen, Fernrohr, Aufbau des Universums, Planeten',['#/labor/licht','#/planeten','Größenvergleich|#/planeten/groesse','Planeten-Referat|#/referat/neu'],'Fernrohr'],
+  ['Optische Geräte und das Weltall','Linsen, Fernrohr, Aufbau des Universums, Planeten',['#/labor/licht','#/planeten','Größenvergleich|#/planeten/groesse'],'Fernrohr'],
   ['Stromkreise','Spannung, Stromstärke, Widerstand',['#/labor/strom','#/tipp/stromweg'],'Elektrischer Widerstand'],
   ['Kräfte und Maschinen','Kraft, Hebel, Arbeit, Leistung',['#/labor/hebel','#/tipp/fahrrad'],'Hebel (Physik)'],
   ['Energie und Kraftwerke','Generator, Transformator, erneuerbare Energie',['#/tipp/stromweg','pk:de_e5_wirtschaft.json'],'Kraftwerk'],

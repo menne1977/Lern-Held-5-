@@ -27,7 +27,7 @@ async function backupData(withImg,books){
   const sel=books&&books.length?new Set(books):null,items=MINE.filter(it=>!sel||sel.has(grpOf(it))),names=new Set(items.map(it=>it.name));
   const vv=vocGet().filter(w=>!sel||names.has(w.src)||(sel.has('Eigene Wörter')&&!MINE.some(it=>it.name===w.src)));
   const pr={};Object.keys(P).forEach(k=>{if(!sel||items.some(it=>k.indexOf(it.id)>=0)||!/^m[v]?_/.test(k)&&sel.has('Fortschritt (Lernen)'))pr[k]=P[k]});
-  const d={app:'schulheld5',v:2,date:new Date().toISOString(),books:[...new Set(items.map(grpOf))].concat(!sel||sel.has('Fortschritt (Lernen)')?['Fortschritt (Lernen)']:[]),mine:items.map(it=>Object.assign({},it,{book:bookOf(it)})),mybooks:myBooks().filter(b=>!sel||[...sel].some(g=>g.indexOf(b.subj)===0)),voc:vv,vocdel:sel?[]:vocDelGet(),progress:pr,images:{}};if(!sel||sel.has('Fortschritt (Lernen)'))d.extra={fehler:fhAll(),sitzt:lsJ('sh5fz',0),arbeiten:kaAll(),referate:rfAll(),gesehen:lpSeen()};
+  const d={app:'schulheld5',v:2,date:new Date().toISOString(),books:[...new Set(items.map(grpOf))].concat(!sel||sel.has('Fortschritt (Lernen)')?['Fortschritt (Lernen)']:[]),mine:items.map(it=>Object.assign({},it,{book:bookOf(it)})),mybooks:myBooks().filter(b=>!sel||[...sel].some(g=>g.indexOf(b.subj)===0)),voc:vv,vocdel:sel?[]:vocDelGet(),progress:pr,images:{}};if(!sel||sel.has('Fortschritt (Lernen)'))d.extra={fehler:fhAll(),sitzt:lsJ('sh5fz',0),arbeiten:kaAll(),gesehen:lpSeen()};
   if(withImg)for(const it of items){const a=await imgGet(it.id);if(a&&a.length)d.images[it.id]=a}
   return d;
 }
@@ -58,7 +58,7 @@ function backupPage(){
   setNav('mine');
   const g={};MINE.forEach(it=>{const b=grpOf(it);(g[b]=g[b]||{n:0,v:0});g[b].n++;g[b].v+=(it.vocab||[]).length});
   const own=vocGet().filter(w=>!MINE.some(it=>it.name===w.src)).length;if(own)g['Eigene Wörter']={n:0,v:own};
-  g['Fortschritt (Lernen)']={n:0,v:0,x:'Sterne, Fehlerheft, Klassenarbeiten und Referate'};const bks=Object.keys(g);
+  g['Fortschritt (Lernen)']={n:0,v:0,x:'Sterne, Fehlerheft und Klassenarbeiten'};const bks=Object.keys(g);
   app().innerHTML=`<a class="back" href="#/mine">← Meine Sachen</a><h1>💾 Sichern &amp; Übertragen</h1><p class="lead">Sichere <b>nach Fach und Buch getrennt</b> – jede Datei trägt Fach und Buch im Namen und kann nichts anderes überschreiben. Beim Wiederherstellen wird immer nur <b>hinzugefügt</b>.</p>
   <div class="card" style="padding:12px;margin:10px 0"><b>1) Sichern – was?</b>${bks.length?bks.map((b,i)=>`<label style="display:block;margin:8px 0"><input type="checkbox" class="bkc" value="${esc(b)}" checked> <b>${esc(b)}</b><br><small style="color:#64748b">${g[b].x||g[b].n+' Sachen · '+g[b].v+' Vokabeln'}</small></label>`).join(''):'<p>Noch nichts gespeichert.</p>'}
   <label style="display:block;margin:6px 0"><input type="checkbox" id="bimg" checked> Fotos mitsichern (Datei wird größer)</label>
