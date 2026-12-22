@@ -272,11 +272,11 @@
    "type": "choice",
    "q": "Was versteht man unter Landwirtschaft in Gunsträumen?",
    "options": [
-    "Intensive Anbau mit guten Böden und Wasser",
+    "Intensiver Anbau mit guten Böden und Wasser",
     "Nur Wald",
     "Nur Eis"
    ],
-   "answer": "Intensive Anbau mit guten Böden und Wasser",
+   "answer": "Intensiver Anbau mit guten Böden und Wasser",
    "hint": "Gute Böden.",
    "explain": "Gunsträume haben fruchtbare Böden und ausreichend Wasser."
   },

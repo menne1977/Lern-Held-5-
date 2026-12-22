@@ -109,7 +109,7 @@
   },
   {
    "type": "choice",
-   "q": "Welches Gas atmen wir aus?",
+   "q": "Von welchem Gas ist in der ausgeatmeten Luft mehr als in der eingeatmeten?",
    "options": [
     "Kohlendioxid",
     "Wasserstoff",
@@ -117,7 +117,7 @@
    ],
    "answer": "Kohlendioxid",
    "hint": "",
-   "explain": "Beim Ausatmen enthält die Luft mehr Kohlendioxid."
+   "explain": "Beim Ausatmen enthält die Luft mehr Kohlendioxid und weniger Sauerstoff."
   },
   {
    "type": "choice",

@@ -153,12 +153,12 @@
    "q": "Welches Wort wird mit ss geschrieben?",
    "options": [
     "Fluss",
-    "Fluß",
-    "Fluss"
+    "Fuß",
+    "Straße"
    ],
    "answer": "Fluss",
    "hint": "Nach kurzem Vokal.",
-   "explain": "Nach kurzem Vokal schreibt man ss: Fluss."
+   "explain": "Nach kurzem Vokal schreibt man ss: Fluss. Nach langem Vokal steht ß: Fuß, Straße."
   },
   {
    "type": "choice",

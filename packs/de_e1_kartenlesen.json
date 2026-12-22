@@ -165,7 +165,7 @@
    "q": "Was ist eine Signatur?",
    "options": [
     "Ein Zeichen, das ein Objekt auf der Karte darstellt",
-    "Ein Unterschrift",
+    "Eine Unterschrift",
     "Eine Himmelsrichtung"
    ],
    "answer": "Ein Zeichen, das ein Objekt auf der Karte darstellt",
@@ -174,15 +174,15 @@
   },
   {
    "type": "choice",
-   "q": "Wie unterscheidet man eine große von einer kleinen Karte?",
+   "q": "Welche Karte zeigt mehr Einzelheiten?",
    "options": [
-    "Der Maßstab: große Karten haben ein kleineres Verhältnis",
-    "Die Farbe",
-    "Die Größe des Papiers allein"
+    "Eine Karte im Maßstab 1:10.000",
+    "Eine Karte im Maßstab 1:1.000.000",
+    "Beide gleich viele"
    ],
-   "answer": "Der Maßstab: große Karten haben ein kleineres Verhältnis",
-   "hint": "Zahl klein gleich Karte groß.",
-   "explain": "Bei 1:25.000 ist die Karte größer als bei 1:1.000.000."
+   "answer": "Eine Karte im Maßstab 1:10.000",
+   "hint": "Je kleiner die Zahl hinter dem Doppelpunkt, desto größer ist alles gezeichnet.",
+   "explain": "1:10.000 ist ein großer Maßstab: 1 cm sind nur 100 m. Darum passen viele Einzelheiten auf die Karte."
   },
   {
    "type": "choice",
@@ -226,7 +226,7 @@
    "options": [
     "Eine Karte zu einem bestimmten Thema, z. B. Klima",
     "Eine Karte nur mit Städten",
-    "Eine Stadtplan"
+    "Ein Stadtplan"
    ],
    "answer": "Eine Karte zu einem bestimmten Thema, z. B. Klima",
    "hint": "Thema.",

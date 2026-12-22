@@ -253,7 +253,7 @@
   },
   {
    "type": "choice",
-   "q": "In welcher Sprache sprachen die Römer?",
+   "q": "Welche Sprache sprachen die Römer?",
    "options": [
     "Englisch",
     "Griechisch",

@@ -222,15 +222,15 @@
   },
   {
    "type": "choice",
-   "q": "Wozu dient der Schlafplatz bei Eidechsen im Vergleich zu Schlangen?",
+   "q": "Worin unterscheiden sich Zauneidechsen von Schlangen?",
    "options": [
-    "Es ist ein Unterschied in der Fortbewegung und Gliedmaßen.",
+    "Zauneidechsen haben vier Beine, Schlangen haben keine.",
     "Es gibt keinen Unterschied.",
-    "Schlangen schlafen nie."
+    "Nur Schlangen haben Schuppen."
    ],
-   "answer": "Es ist ein Unterschied in der Fortbewegung und Gliedmaßen.",
-   "hint": "Vergleich.",
-   "explain": "Eidechsen haben kurze Beine, Schlangen keine Gliedmaßen."
+   "answer": "Zauneidechsen haben vier Beine, Schlangen haben keine.",
+   "hint": "Achte auf die Beine.",
+   "explain": "Zauneidechsen haben vier kurze Beine, Schlangen haben keine Gliedmaßen. Schuppen haben beide."
   },
   {
    "type": "choice",

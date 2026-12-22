@@ -1,0 +1,112 @@
+DE|Deutschland besteht aus 16 Bundesländern und hat neun Nachbarländer. Der höchste Berg ist die Zugspitze (2962 m).
+FR|In Paris steht der Eiffelturm. Frankreich ist flächenmäßig das größte Land der Europäischen Union.
+IT|Italien sieht auf der Karte aus wie ein Stiefel. Dort liegen die aktiven Vulkane Ätna und Stromboli.
+ES|Spanien teilt sich die Iberische Halbinsel mit Portugal. Auch die Kanarischen Inseln vor Afrika gehören dazu.
+PT|Der westlichste Punkt des europäischen Festlands liegt in Portugal: das Cabo da Roca.
+NL|Rund ein Viertel der Niederlande liegt tiefer als der Meeresspiegel. Deiche schützen das Land.
+BE|In Brüssel arbeiten wichtige Einrichtungen der Europäischen Union.
+LU|Luxemburg ist eines der kleinsten Länder der EU und hat ein Staatsoberhaupt mit dem Titel Großherzog.
+CH|Die Schweiz hat vier Landessprachen und ist kein Mitglied der EU.
+AT|Fast zwei Drittel von Österreich liegen in den Alpen.
+PL|Die Weichsel ist der längste Fluss Polens. Sie mündet in die Ostsee.
+CZ|Tschechien hat keine Küste. Die Elbe entspringt hier und fließt dann nach Deutschland.
+DK|Zu Dänemark gehören über 400 Inseln – und auch das riesige Grönland und die Färöer.
+SE|Schweden ist zu mehr als der Hälfte mit Wald bedeckt.
+NO|Norwegen ist berühmt für seine Fjorde: tiefe Meeresarme, die Gletscher ausgeschürft haben.
+FI|Finnland heißt auch „Land der tausend Seen“ – tatsächlich sind es über 180 000.
+IS|Auf Island gibt es viele Vulkane, Geysire und heiße Quellen. Die Insel liegt auf der Grenze zweier Erdplatten.
+GB|Das Vereinigte Königreich besteht aus England, Schottland, Wales und Nordirland.
+IE|Irland nennt man wegen seiner grünen Wiesen auch die „Grüne Insel“.
+GR|In Olympia fanden die ersten Olympischen Spiele der Antike statt. Athen gilt als Wiege der Demokratie.
+TR|Istanbul liegt auf zwei Kontinenten: in Europa und in Asien.
+HU|In Ungarn liegt der Plattensee (Balaton), der größte See Mitteleuropas.
+RO|In Rumänien mündet die Donau in einem großen Delta ins Schwarze Meer.
+BG|Bulgarien bezahlt seit dem 1. Januar 2026 mit dem Euro.
+HR|Kroatien hat über 1000 Inseln in der Adria.
+UA|Die Ukraine ist das größte Land, das vollständig in Europa liegt. Seit 2022 führt Russland einen großen Angriffskrieg gegen das Land.
+RU|Russland ist das größte Land der Erde und reicht über elf Zeitzonen von Europa bis zum Pazifik.
+VA|Die Vatikanstadt ist der kleinste Staat der Welt. Sie liegt mitten in Rom, dort wohnt der Papst.
+MC|Monaco ist nur etwa 2 km² groß und damit der zweitkleinste Staat der Welt.
+SM|San Marino ist vollständig von Italien umgeben.
+LI|Liechtenstein liegt zwischen Österreich und der Schweiz und hat nur rund 40 000 Einwohner.
+MT|Malta ist das kleinste Land der EU.
+EE|In Estland kann man fast alle Behördengänge online erledigen und sogar online wählen.
+GL|Grönland ist die größte Insel der Erde. Rund vier Fünftel sind von Eis bedeckt.
+US|Die USA bestehen aus 50 Bundesstaaten. Alaska und Hawaii liegen getrennt vom Rest des Landes.
+CA|Kanada ist das zweitgrößte Land der Erde und hat die längste Küste der Welt.
+MX|In Mexiko bauten Maya und Azteken große Städte mit Pyramiden.
+CU|Kuba ist die größte Insel der Karibik.
+PA|Durch Panama führt der Panamakanal. Er verbindet den Atlantik mit dem Pazifik.
+CR|Costa Rica hat seit 1948 keine Armee mehr und schützt rund ein Viertel seiner Landfläche als Naturgebiet.
+JM|Aus Jamaika kommt die Reggae-Musik.
+HT|Haiti teilt sich die Insel Hispaniola mit der Dominikanischen Republik.
+BR|Brasilien ist das größte Land Südamerikas. Hier liegt der größte Teil des Amazonas-Regenwalds.
+AR|In Argentinien steht der Aconcagua (6961 m), der höchste Berg außerhalb Asiens.
+CL|Chile ist über 4000 km lang, aber im Schnitt nur etwa 180 km breit.
+PE|In den Anden von Peru liegt die alte Inkastadt Machu Picchu.
+BO|Bolivien hat mit dem Salar de Uyuni den größten Salzsee der Erde (eine Salzwüste).
+CO|Kolumbien grenzt an zwei Meere: an den Pazifik und an die Karibik.
+VE|In Venezuela stürzt der Salto Ángel fast 1000 m tief – der höchste Wasserfall der Erde.
+EC|Zu Ecuador gehören die Galápagos-Inseln mit ihren Riesenschildkröten.
+SR|Suriname ist das kleinste unabhängige Land Südamerikas.
+EG|In Ägypten stehen die Pyramiden von Gizeh. Fast alle Menschen leben am Nil.
+MA|In Marokko treffen das Atlasgebirge und die Wüste Sahara aufeinander.
+DZ|Algerien ist das größte Land Afrikas. Der größte Teil ist Wüste.
+LY|Libyen besteht zu mehr als 90 Prozent aus Wüste.
+SD|In Khartum im Sudan fließen der Blaue und der Weiße Nil zusammen.
+SS|Der Südsudan ist seit 2011 unabhängig und damit der jüngste allgemein anerkannte Staat der Welt.
+ET|Äthiopien gilt als Heimat des Kaffees und hat einen eigenen Kalender mit 13 Monaten.
+KE|Kenia ist bekannt für Savannen mit Elefanten, Löwen und Giraffen. Der Äquator geht mitten hindurch.
+TZ|In Tansania steht der Kilimandscharo (5895 m), der höchste Berg Afrikas.
+NG|Nigeria hat die meisten Einwohner in Afrika.
+GH|Aus Ghana und der Elfenbeinküste kommt ein großer Teil der Kakaobohnen für unsere Schokolade.
+CI|Die Elfenbeinküste ist der größte Kakao-Erzeuger der Welt.
+CD|Durch den Kongo fließt der gleichnamige Fluss. Hier wächst der zweitgrößte Regenwald der Erde.
+ZA|Südafrika hat drei Hauptstädte und zwölf Amtssprachen.
+LS|Lesotho ist vollständig von Südafrika umgeben.
+NA|Namibia war bis 1915 deutsche Kolonie. An der Küste liegt die Wüste Namib.
+MG|Auf Madagaskar leben Lemuren – freilebend gibt es sie nur dort und auf den Komoren.
+SC|Auf den Seychellen wächst die Seychellenpalme mit den größten Samen der Welt.
+RW|Ruanda nennt man „Land der tausend Hügel“. Dort leben Berggorillas.
+BW|Im Okavango-Delta in Botsuana versickert ein großer Fluss in der Wüste.
+ZM|Zwischen Sambia und Simbabwe liegen die Victoriafälle.
+ZW|Zwischen Simbabwe und Sambia liegen die Victoriafälle.
+CN|In China steht die Chinesische Mauer. China hat nach Indien die meisten Einwohner der Welt.
+IN|Indien hat seit 2023 die meisten Einwohner der Welt. Dort steht das Taj Mahal.
+JP|Japan besteht aus über 14 000 Inseln. Weil hier Erdplatten zusammenstoßen, gibt es viele Erdbeben.
+KR|Südkorea ist bekannt für Elektronik, Autos und K-Pop.
+KP|Nordkorea ist stark abgeschottet. Seit 1948 ist Korea geteilt.
+MN|Die Mongolei ist sehr dünn besiedelt. Viele Menschen leben noch als Hirten in Jurten.
+KZ|Kasachstan ist das größte Land der Erde ohne Zugang zu einem Weltmeer.
+NP|In Nepal an der Grenze zu China steht der Mount Everest. Die Flagge ist als einzige Staatsflagge der Welt nicht viereckig.
+BT|Bhutan misst nicht nur die Wirtschaft, sondern auch das „Bruttonationalglück“.
+BD|Bangladesch ist eines der am dichtesten besiedelten Länder der Welt.
+TH|Thailand war nie eine europäische Kolonie.
+VN|Vietnam ist einer der größten Kaffee-Exporteure der Welt.
+ID|Indonesien besteht aus mehr als 17 000 Inseln – mehr als jeder andere Inselstaat.
+PH|Die Philippinen bestehen aus über 7600 Inseln.
+SG|Singapur ist Stadt und Staat zugleich.
+MV|Die Malediven liegen im Schnitt nur gut einen Meter über dem Meer. Der steigende Meeresspiegel bedroht sie.
+SA|In Saudi-Arabien liegt Mekka, die heiligste Stadt des Islam.
+AE|In Dubai steht der Burj Khalifa. Mit 828 m ist er das höchste Gebäude der Welt (Stand 2025).
+IL|Am Toten Meer liegt das tiefste Land der Erde: über 430 m unter dem Meeresspiegel.
+JO|In Jordanien liegt die Felsenstadt Petra.
+IQ|Zwischen Euphrat und Tigris im heutigen Irak entstanden einige der ersten Städte der Welt.
+IR|Der Iran hieß früher Persien.
+PK|In Pakistan an der Grenze zu China steht der K2, mit 8611 m der zweithöchste Berg der Erde.
+AU|Australien ist Land und Kontinent. Vor der Küste liegt das Great Barrier Reef, das größte Korallenriff der Welt.
+NZ|Neuseeland besteht aus zwei großen Inseln. Der Nationalvogel Kiwi kann nicht fliegen.
+PG|In Papua-Neuguinea werden über 800 Sprachen gesprochen – mehr als in jedem anderen Land.
+KI|Kiribati liegt auf allen vier Halbkugeln der Erde und ist vom steigenden Meeresspiegel bedroht.
+TV|Tuvalu ist einer der kleinsten Staaten der Welt und durch den steigenden Meeresspiegel bedroht.
+NR|Nauru ist die kleinste Republik der Welt.
+AQ|Die Antarktis gehört keinem Staat. Sie ist der kälteste Ort der Erde und fast ganz von Eis bedeckt.
+XK|Der Kosovo erklärte 2008 seine Unabhängigkeit. Deutschland erkennt ihn an, einige Staaten nicht.
+TW|Taiwan regiert sich selbst. China beansprucht die Insel, und nur wenige Staaten erkennen Taiwan offiziell an.
+PS|Zu den Palästinensischen Gebieten zählen das Westjordanland und der Gazastreifen. Viele Staaten erkennen Palästina als eigenen Staat an, andere nicht.
+EH|Der Status der Westsahara ist umstritten. Marokko kontrolliert den größten Teil.
+GQ|Äquatorialguinea hat seit Januar 2026 eine neue Hauptstadt: Ciudad de la Paz. Vorher war es Malabo.
+SZ|Eswatini hieß bis 2018 Swasiland und wird von einem König regiert.
+MK|Nordmazedonien hieß bis 2019 nur Mazedonien.
+GE|In Georgien wird seit rund 8000 Jahren Wein gemacht.
+CY|Zypern ist seit 1974 geteilt. Geografisch liegt die Insel in Asien, politisch gehört sie zur EU.

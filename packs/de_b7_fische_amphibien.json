@@ -123,13 +123,13 @@
    "type": "choice",
    "q": "Was ist der Laich?",
    "options": [
-    "Die unbefruchteten Eier der Forelle",
+    "Die im Wasser abgelegten Eier",
     "Ein Fischnetz",
     "Ein Kiemenblättchen"
    ],
-   "answer": "Die unbefruchteten Eier der Forelle",
+   "answer": "Die im Wasser abgelegten Eier",
    "hint": "Eier im Bach.",
-   "explain": "Das Weibchen legt bis zu 1500 unbefruchtete Eier ab."
+   "explain": "Fische und Amphibien legen ihre Eier im Wasser ab. Diese Eier nennt man Laich. Eine Forelle legt bis zu 1500 Eier."
   },
   {
    "type": "choice",

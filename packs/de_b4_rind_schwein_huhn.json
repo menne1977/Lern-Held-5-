@@ -150,13 +150,13 @@
   },
   {
    "type": "choice",
-   "q": "Welcher Teil des Rindes gehört zu den Paarhufern?",
+   "q": "Woran erkennt man, dass das Rind ein Paarhufer ist?",
    "options": [
-    "Die Hufe mit zwei gleich großen Zehen",
-    "Ein einzelner Huf",
-    "Krallen"
+    "An den zwei gleich großen Zehen mit Huf",
+    "An einem einzelnen Huf",
+    "An den Krallen"
    ],
-   "answer": "Die Hufe mit zwei gleich großen Zehen",
+   "answer": "An den zwei gleich großen Zehen mit Huf",
    "hint": "Paarhufer haben zwei Zehen.",
    "explain": "Rinder haben zwei Hauptzehen und sind deshalb Paarhufer."
   },
@@ -258,15 +258,15 @@
   },
   {
    "type": "choice",
-   "q": "Wie viele Ferkel wirft eine Sau im Jahr höchstens?",
+   "q": "Wie viele Ferkel bekommt eine Sau ungefähr in einem Jahr?",
    "options": [
-    "Bis zu 20 Ferkel",
+    "20 oder mehr",
     "Eins",
     "Zwei"
    ],
-   "answer": "Bis zu 20 Ferkel",
-   "hint": "Sau.",
-   "explain": "Die Sau wirft zweimal im Jahr bis zu 20 Ferkel."
+   "answer": "20 oder mehr",
+   "hint": "Sie wirft etwa zweimal im Jahr.",
+   "explain": "Eine Sau wirft etwa zweimal im Jahr und bekommt dabei jedes Mal viele Ferkel."
   },
   {
    "type": "choice",
@@ -306,15 +306,15 @@
   },
   {
    "type": "choice",
-   "q": "Was passiert mit männlichen Küken bei Legehühnern?",
+   "q": "Was gilt in Deutschland seit 2022 für männliche Küken von Legehühnern?",
    "options": [
-    "Sie werden kurz nach dem Schlupf getötet.",
+    "Sie dürfen nicht mehr nach dem Schlupf getötet werden.",
     "Sie werden Legehennen.",
-    "Sie werden alt."
+    "Sie müssen getötet werden."
    ],
-   "answer": "Sie werden kurz nach dem Schlupf getötet.",
-   "hint": "Kritisch betrachten.",
-   "explain": "Bei Legehühnern werden männliche Tiere kurz nach dem Schlupf getötet."
+   "answer": "Sie dürfen nicht mehr nach dem Schlupf getötet werden.",
+   "hint": "Ein neues Tierschutzgesetz.",
+   "explain": "Früher tötete man männliche Küken, weil sie keine Eier legen und wenig Fleisch ansetzen. Seit 1. Januar 2022 ist das in Deutschland verboten. (Ältere Schulbücher schreiben es noch anders.)"
   },
   {
    "type": "choice",
@@ -326,7 +326,7 @@
    ],
    "answer": "Hühner in Käfigen mit wenig Platz pro Tier",
    "hint": "Platz unter 0,8 m².",
-   "explain": "Bei der Kleingruppenhaltung hat jede Henne weniger als 0,8 Quadratmeter."
+   "explain": "Bei der Kleingruppenhaltung leben Hennen in größeren Käfigen mit wenig Platz. In Deutschland ist sie seit 2026 bis auf wenige Ausnahmen verboten."
   },
   {
    "type": "choice",

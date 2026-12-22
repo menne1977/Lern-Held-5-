@@ -111,13 +111,13 @@
    "type": "choice",
    "q": "Welches Kennzeichen zeigt eine Venusfliegenfalle, wenn sie ein Insekt fängt?",
    "options": [
-    "Stoffwechsel",
+    "Reizbarkeit und Bewegung",
     "Nur Wachstum",
     "Keines"
    ],
-   "answer": "Stoffwechsel",
-   "hint": "Sie nimmt Stoffe aus dem Insekt auf.",
-   "explain": "Die Pflanze gewinnt Nährstoffe aus Insekten. Das ist Stoffwechsel."
+   "answer": "Reizbarkeit und Bewegung",
+   "hint": "Sie spürt die Berührung und klappt zu.",
+   "explain": "Feine Haare spüren das Insekt (Reizbarkeit), dann klappt das Blatt zu (Bewegung). Danach verdaut sie es – das gehört zum Stoffwechsel."
   },
   {
    "type": "choice",
@@ -209,7 +209,7 @@
    "options": [
     "Sie halten Beutetiere fest.",
     "Sie kauen Gras.",
-    "Sie zum Schmuck."
+    "Sie dienen nur zum Schmuck."
    ],
    "answer": "Sie halten Beutetiere fest.",
    "hint": "Fleischfresser.",
